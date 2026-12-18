@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ff6eb4">
+<title>A Magical Pink Surprise for Shruti ✨</title>
+
+<!-- Google Fonts: Poppins (English UI), Yatra One (Stylish Marathi Display), Noto Sans Devanagari (Bold Marathi) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@700;800;900&family=Poppins:wght@500;600;700;800&family=Yatra+One&display=swap" rel="stylesheet">
+
+<style>
+  /* =========================================================
+     1. DESIGN TOKENS & VIVID ANIMATED PINK AURORA BACKGROUND
+  ========================================================= */
+  :root {
+    --ink-deep: #5e0030;
+    --ink-mid: #7a003c;
+    --pink-neon: #ff1f89;
+    --pink-mid: #ff6eb4;
+    --rose-gold: #f6b8c9;
+    --font-ui: 'Poppins', sans-serif;
+    --font-mr: 'Noto Sans Devanagari', sans-serif;
+    --font-mr-display: 'Yatra One', 'Noto Sans Devanagari', serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: var(--font-ui);
+    color: var(--ink-deep);
+    user-select: none;
+    -webkit-user-select: none;
+    /* Vivid animated pink aurora */
+    background: linear-gradient(135deg, #ff6eb4 0%, #ff9ed2 32%, #e6a8ff 66%, #ff7ec2 100%);
+    background-size: 300% 300%;
+    animation: auroraShift 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes auroraShift {
+    0%   { background-position: 0% 25%; }
+    50%  { background-position: 100% 75%; }
+    100% { background-position: 20% 100%; }
+  }
+
+  /* =========================================================
+     2. FULLSCREEN 60FPS CANVAS LAYERS (NEVER BLOCK CLICKS)
+  ========================================================= */
+  #bgCanvas, #fxCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none !important;
+  }
+  #bgCanvas { z-index: 1; }
+  #fxCanvas { z-index: 30; }
+
+  /* =========================================================
+     3. MAIN STAGE & CRYSTAL-CLEAR TRANSLUCENT GLASS CARD
+  ========================================================= */
+  .stage {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+    perspective: 1100px;
+  }
+
+  .card {
+    position: relative;
+    width: min(93vw, 405px);
+    height: min(88dvh, 750px);
+    min-height: 500px;
+    /* Crystal-clear translucent glass so outer canvas shines right through */
+    background: linear-gradient(155deg, rgba(255, 228, 244, 0.36), rgba(255, 198, 232, 0.28));
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 2px solid rgba(255, 235, 248, 0.85);
+    border-radius: 30px;
+    box-shadow:
+      0 0 18px rgba(255, 31, 137, 0.45),
+      0 0 38px rgba(255, 148, 206, 0.45),
+      0 20px 48px rgba(122, 0, 60, 0.22),
+      inset 0 0 24px rgba(255, 255, 255, 0.42);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.16s ease-out;
+    will-change: transform;
+  }
+
+  /* =========================================================
+     4. DEDICATED INNER ANIMATED PARTICLE LAYER (.card-ambient)
+        Guarantees unmistakable sparkles/hearts INSIDE the card!
+  ========================================================= */
+  .card-ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none !important;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+
+  .card-ambient span {
+    position: absolute;
+    bottom: -40px;
+    display: block;
+    line-height: 1;
+    opacity: 0;
+    filter: drop-shadow(0 2px 6px rgba(255, 31, 137, 0.35));
+    animation: cardFloatUp linear infinite;
+    will-change: transform, opacity;
+  }
+
+  @keyframes cardFloatUp {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8);
+      opacity: 0;
+    }
+    10% {
+      opacity: var(--max-op, 0.72);
+    }
+    50% {
+      transform: translate3d(var(--sway, 16px), -48vh, 0) rotate(140deg) scale(1.05);
+      opacity: var(--max-op, 0.72);
+    }
+    88% {
+      opacity: var(--max-op, 0.65);
+    }
+    100% {
+      transform: translate3d(calc(var(--sway, 16px) * -0.7), -96vh, 0) rotate(280deg) scale(0.95);
+      opacity: 0;
+    }
+  }
+
+  /* =========================================================
+     5. FIXED TOP BAR (z-index: 15, ABOVE .card-ambient)
+  ========================================================= */
+  .card-header {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 15;
+    padding: 12px 14px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 240, 249, 0.42);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ashu-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(115deg, #ff1f89, #ff69b4, #ffb347, #ff1f89);
+    background-size: 260% 260%;
+    animation: badgeGlow 3s ease infinite;
+    box-shadow: 0 0 14px rgba(255, 31, 137, 0.55), inset 0 1px 3px rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+  }
+  @keyframes badgeGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .music-btn {
+    cursor: pointer;
+    touch-action: manipulation;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--ink-deep);
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(122, 0, 60, 0.14);
+    transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+  .music-btn:active { transform: scale(0.94); }
+  .music-btn.playing {
+    background: linear-gradient(120deg, #ff1f89, #ff63ae);
+    color: #fff;
+    border-color: #fff;
+  }
+
+  .header-sub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .visualizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 16px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+  }
+  .visualizer i {
+    display: block;
+    width: 3px;
+    height: 4px;
+    border-radius: 3px;
+    background: linear-gradient(to top, #ff1f89, #ff85c0);
+    box-shadow: 0 0 6px rgba(255, 31, 137, 0.55);
+    transition: height 0.12s ease;
+  }
+
+  .progress-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot {
+    cursor: pointer;
+    touch-action: manipulation;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(94, 0, 48, 0.28);
+    transition: all 0.26s ease;
+  }
+  .dot.active {
+    width: 22px;
+    background: linear-gradient(90deg, #ff1f89, #ff6eb4);
+    box-shadow: 0 0 8px rgba(255, 31, 137, 0.65);
+  }
+
+  /* =========================================================
+     6. SCROLL-SAFE MIDDLE CONTENT AREA (z-index: 2)
+  ========================================================= */
+  .card-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 16px 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .card-body::-webkit-scrollbar { width: 4px; }
+  .card-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 31, 137, 0.4);
+    border-radius: 10px;
+  }
+
+  .chapter {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 11px;
+    animation: chapterIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .chapter.active { display: flex; }
+
+  @keyframes chapterIn {
+    from { opacity: 0; transform: translateY(14px) rotateX(6deg) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
+  }
+
+  .kicker {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    background: rgba(255, 255, 255, 0.72);
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+  }
+
+  .title-en {
+    margin: 0;
+    font-size: clamp(22px, 6vw, 26px);
+    font-weight: 800;
+    line-height: 1.18;
+    color: var(--ink-deep);
+    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.92);
+  }
+
+  .hint-en {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-mid);
+    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+  }
+
+  /* High-readability frosted inner box for Marathi messages */
+  .mr-box {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 20px rgba(122, 0, 60, 0.14);
+    font-family: var(--font-mr);
+    font-weight: 800;
+    font-size: 14.8px;
+    line-height: 1.65;
+    color: var(--ink-deep);
+  }
+
+  /* =========================================================
+     7. FIXED BOTTOM NAVIGATION BAR (z-index: 20, ALWAYS CLICKABLE)
+  ========================================================= */
+  .card-footer {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 20;
+    padding: 10px 14px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.58);
+    background: rgba(255, 240, 249, 0.48);
+  }
+
+  .btn {
+    position: relative;
+    z-index: 20;
+    cursor: pointer;
+    touch-action: manipulation;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.14s ease, box-shadow 0.2s ease;
+  }
+  .btn:active { transform: scale(0.95); }
+
+  .btn-primary {
+    background: linear-gradient(120deg, #ff1f89 0%, #ff58a6 58%, #ff85c0 100%);
+    color: #fff;
+    box-shadow: 0 5px 0 #b30053, 0 8px 18px rgba(255, 31, 137, 0.36), inset 0 1px 4px rgba(255, 255, 255, 0.65);
+  }
+  .btn-primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #b30053, 0 5px 12px rgba(255, 31, 137, 0.28);
+  }
+
+  .btn-soft {
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ink-deep);
+    border: 1.5px solid rgba(255, 92, 169, 0.55);
+    box-shadow: 0 4px 0 rgba(255, 130, 190, 0.38), 0 6px 12px rgba(122, 0, 60, 0.12);
+  }
+  .btn-sm {
+    min-height: 42px;
+    padding: 8px 16px;
+    font-size: 12.5px;
+  }
+  .btn.hidden-nav { visibility: hidden; pointer-events: none; }
+
+  .page-counter {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-mid);
+    background: rgba(255, 255, 255, 0.78);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  /* =========================================================
+     8. CHAPTER 1: WAX-SEALED PINK ENVELOPE (ZERO PEEKING!)
+  ========================================================= */
+  .envelope-stage {
+    position: relative;
+    width: 270px;
+    height: 185px;
+    margin: 22px auto 10px;
+    cursor: pointer;
+    touch-action: manipulation;
+    perspective: 900px;
+  }
+
+  .env-back {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #ff5ea8, #e62e84);
+    box-shadow: 0 14px 30px rgba(194, 0, 91, 0.3);
+  }
+
+  /* 100% hidden inside while closed — ZERO text peeking out */
+  .env-letter {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 8px;
+    min-height: 168px;
+    z-index: 2;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #ffffff, #fff0f7);
+    border: 2px solid #f6b8c9;
+    padding: 16px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--font-mr);
+    font-weight: 800;
+    font-size: 14.8px;
+    line-height: 1.65;
+    color: var(--ink-deep);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(100%) scale(0.86);
+    pointer-events: none;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, visibility 0.45s ease, box-shadow 0.45s ease;
+  }
+
+  .env-pocket {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: 16px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .env-pocket svg { width: 100%; height: 100%; display: block; }
+
+  .env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 112px;
+    z-index: 4;
+    transform-origin: top center;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    filter: drop-shadow(0 4px 6px rgba(122, 0, 60, 0.2));
+  }
+  .env-flap svg { width: 100%; height: 100%; display: block; }
+
+  .wax-seal {
+    position: absolute;
+    left: 50%;
+    top: 104px;
+    z-index: 5;
+    transform: translate(-50%, -50%) scale(1);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 28%, #fff1cc 0%, #f0a6be 48%, #c74375 100%);
+    border: 2.5px solid #fff5db;
+    box-shadow: 0 6px 16px rgba(122, 0, 60, 0.36), inset 0 2px 6px rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-weight: 800;
+    font-size: 23px;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(94, 0, 48, 0.45);
+    transition: transform 0.4s ease, opacity 0.35s ease;
+  }
+
+  .envelope-stage.opened .wax-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.4);
+    pointer-events: none;
+  }
+  .envelope-stage.opened .env-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+  }
+  .envelope-stage.opened .env-letter {
+    z-index: 6;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-28px) scale(1.03);
+    box-shadow: 0 14px 30px rgba(214, 31, 105, 0.3);
+    pointer-events: auto;
+  }
+
+  /* =========================================================
+     9. CHAPTER 2: ROSE-GOLD SCRATCH CARD
+  ========================================================= */
+  .scratch-wrap {
+    position: relative;
+    width: 100%;
+    height: 176px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid #fff;
+    box-shadow: 0 10px 24px rgba(122, 0, 60, 0.16);
+    background: rgba(255, 255, 255, 0.85);
+  }
+  .scratch-under {
+    position: absolute;
+    inset: 0;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mr);
+    font-weight: 800;
+    font-size: 15.2px;
+    line-height: 1.65;
+    color: var(--ink-deep);
+  }
+  #scratchCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+    transition: opacity 0.5s ease;
+  }
+  #scratchCanvas.cleared {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     10. CHAPTER 3: NAME IN THE STARS
+  ========================================================= */
+  .star-box {
+    position: relative;
+    width: 100%;
+    height: 188px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #2b0926 0%, #4e1244 100%);
+    border: 2px solid rgba(255, 224, 240, 0.88);
+    box-shadow: 0 12px 26px rgba(68, 8, 45, 0.34), inset 0 0 24px rgba(255, 112, 185, 0.25);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  #starCanvas { width: 100%; height: 100%; display: block; }
+
+  /* =========================================================
+     11. CHAPTER 4: GOOD VIBES JAR
+  ========================================================= */
+  .jar-wrap {
+    position: relative;
+    width: 152px;
+    height: 166px;
+    margin: 0 auto;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .jar-lid {
+    width: 82px;
+    height: 20px;
+    margin: 0 auto;
+    border-radius: 10px 10px 4px 4px;
+    background: linear-gradient(90deg, #e598b3, #ffe5ef, #d97aa0);
+    border: 1.5px solid #fff;
+    box-shadow: 0 4px 10px rgba(122, 0, 60, 0.22);
+  }
+  .jar-body {
+    position: relative;
+    width: 136px;
+    height: 140px;
+    margin: -2px auto 0;
+    border-radius: 34px 34px 42px 42px;
+    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.82), rgba(255, 182, 219, 0.45) 60%, rgba(255, 79, 163, 0.36) 100%);
+    border: 2px solid #fff;
+    box-shadow: 0 12px 24px rgba(255, 31, 137, 0.26), inset 0 0 22px rgba(255, 255, 255, 0.72);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .jar-body.shake { animation: jarShake 0.45s ease; }
+  @keyframes jarShake {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-7deg) scale(1.04); }
+    50% { transform: rotate(7deg) scale(1.04); }
+    75% { transform: rotate(-4deg) scale(1.02); }
+  }
+  .firefly {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fff7c2;
+    box-shadow: 0 0 10px #ff4fa3, 0 0 16px #ffe066;
+    animation: flyAround 3.2s ease-in-out infinite alternate;
+  }
+  .firefly:nth-child(1) { top: 24%; left: 26%; animation-delay: 0s; }
+  .firefly:nth-child(2) { top: 55%; left: 68%; animation-delay: -0.9s; }
+  .firefly:nth-child(3) { top: 70%; left: 32%; animation-delay: -1.7s; }
+  .firefly:nth-child(4) { top: 34%; left: 62%; animation-delay: -2.2s; }
+  .firefly:nth-child(5) { top: 48%; left: 46%; animation-delay: -1.2s; }
+  @keyframes flyAround {
+    from { transform: translate(-8px, 6px) scale(0.8); opacity: 0.65; }
+    to { transform: translate(10px, -10px) scale(1.25); opacity: 1; }
+  }
+  .jar-label {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ink-deep);
+    box-shadow: 0 4px 10px rgba(122, 0, 60, 0.14);
+  }
+  .vibe-pill {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ink-mid);
+    background: rgba(255, 255, 255, 0.78);
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid #fff;
+  }
+
+  /* =========================================================
+     12. CHAPTER 5: POP THE MOOD MINI GAME
+  ========================================================= */
+  .pop-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .pop-badge {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid #fff;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-deep);
+  }
+  .bubble-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.44);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+  }
+  .bubble {
+    cursor: pointer;
+    touch-action: manipulation;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    background: radial-gradient(circle at 30% 25%, #ffe0f0 0%, #ff5ca9 58%, #d10a68 100%);
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px;
+    line-height: 1.15;
+    box-shadow: 0 8px 16px rgba(209, 10, 104, 0.28), inset 0 3px 8px rgba(255, 255, 255, 0.72);
+    animation: bubbleBob 2.4s ease-in-out infinite alternate;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+  .bubble:nth-child(2n) { animation-delay: -0.8s; }
+  .bubble:nth-child(3n) { animation-delay: -1.5s; }
+  @keyframes bubbleBob {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-6px); }
+  }
+  .bubble.popped {
+    transform: scale(1.35);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     13. CHAPTER 6: 3D FLIP CARDS
+  ========================================================= */
+  .flip-grid {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .flip-card {
+    width: 100%;
+    height: 88px;
+    perspective: 900px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    border: 1.5px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    box-shadow: 0 8px 18px rgba(122, 0, 60, 0.16);
+  }
+  .flip-front {
+    background: linear-gradient(125deg, #ff4fa3, #ff85c0);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-shadow: 0 2px 6px rgba(122, 0, 60, 0.25);
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--ink-deep);
+    font-family: var(--font-mr);
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1.52;
+  }
+
+  /* =========================================================
+     14. CHAPTER 7: SKY LANTERNS
+  ========================================================= */
+  .lantern-box {
+    position: relative;
+    width: 100%;
+    height: 184px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #3b0d33 0%, #7a1c59 55%, #d65b98 100%);
+    border: 2px solid rgba(255, 224, 240, 0.88);
+    box-shadow: 0 12px 26px rgba(94, 0, 48, 0.28);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  #lanternCanvas { width: 100%; height: 100%; display: block; }
+  .lantern-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* =========================================================
+     15. CHAPTER 8: FINALE
+  ========================================================= */
+  .letter-card {
+    width: 100%;
+    padding: 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 2px solid #fff;
+    box-shadow: 0 10px 24px rgba(122, 0, 60, 0.16);
+    font-family: var(--font-mr);
+    font-weight: 800;
+    font-size: 14.3px;
+    line-height: 1.72;
+    color: var(--ink-deep);
+    text-align: center;
+  }
+  .finale-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .btn-wa {
+    width: 100%;
+    background: linear-gradient(120deg, #ff2a8d, #ff6fb5);
+    color: #fff;
+    box-shadow: 0 5px 16px rgba(255, 31, 137, 0.36);
+  }
+
+  /* =========================================================
+     16. FIRST-PAGE LOCK KEYPAD OVERLAY (ONLY FOR SHRUTI)
+  ========================================================= */
+  .lock-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 18px;
+    border-radius: inherit;
+    background: linear-gradient(155deg, rgba(255, 224, 242, 0.72), rgba(255, 182, 224, 0.62));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    text-align: center;
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+  }
+  .lock-overlay.unlocked {
+    opacity: 0;
+    transform: scale(1.06);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .lock-icon-wrap {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff1f89, #ff7eb9);
+    border: 2.5px solid #fff;
+    box-shadow: 0 0 20px rgba(255, 31, 137, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    animation: lockFloat 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes lockFloat {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-5px); }
+  }
+
+  .lock-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-deep);
+    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+    line-height: 1.25;
+  }
+
+  .lock-sub {
+    margin: 0;
+    font-family: var(--font-mr);
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink-mid);
+    background: rgba(255, 255, 255, 0.78);
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #fff;
+  }
+
+  .pin-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 4px 0 2px;
+  }
+  .pin-dots.shake {
+    animation: pinShake 0.4s ease;
+  }
+  @keyframes pinShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-7px); }
+    80% { transform: translateX(7px); }
+  }
+
+  .pin-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2.5px solid #ff1f89;
+    background: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 2px 8px rgba(255, 31, 137, 0.25);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, box-shadow 0.18s ease;
+  }
+  .pin-dot.filled {
+    background: linear-gradient(135deg, #ff1f89, #ff6eb4);
+    border-color: #fff;
+    transform: scale(1.25);
+    box-shadow: 0 0 12px rgba(255, 31, 137, 0.75);
+  }
+  .pin-dot.error {
+    background: #d90429;
+    border-color: #fff;
+    box-shadow: 0 0 12px rgba(217, 4, 41, 0.7);
+  }
+  .pin-dot.success {
+    background: linear-gradient(135deg, #ff1f89, #ffd166);
+    border-color: #fff;
+    transform: scale(1.35);
+    box-shadow: 0 0 16px rgba(255, 209, 102, 0.9);
+  }
+
+  .lock-msg {
+    min-height: 20px;
+    font-family: var(--font-mr);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-deep);
+    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+  }
+  .lock-msg.err { color: #b80036; }
+  .lock-msg.ok  { color: #9d004f; }
+
+  .keypad {
+    width: min(268px, 100%);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+    margin-top: 2px;
+  }
+
+  .key-btn {
+    cursor: pointer;
+    touch-action: manipulation;
+    height: 54px;
+    border-radius: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--ink-deep);
+    font-family: var(--font-ui);
+    font-size: 21px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 5px 0 rgba(255, 79, 163, 0.35),
+      0 8px 16px rgba(122, 0, 60, 0.14),
+      inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.12s ease;
+  }
+  .key-btn:active {
+    transform: translateY(3px) scale(0.95);
+    background: linear-gradient(135deg, #ff1f89, #ff6eb4);
+    color: #fff;
+    box-shadow: 0 2px 0 rgba(179, 0, 83, 0.5), 0 4px 10px rgba(255, 31, 137, 0.35);
+  }
+  .key-btn.key-action {
+    font-size: 15px;
+    font-weight: 800;
+    background: rgba(255, 224, 240, 0.85);
+    color: var(--ink-mid);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Outer Fullscreen 60fps Luminous Pink Particles Canvas (130+ Particles) -->
+<canvas id="bgCanvas"></canvas>
+<!-- Fullscreen 60fps Sparkle Trail, Tap Bursts & Confetti Canvas -->
+<canvas id="fxCanvas"></canvas>
+
+<div class="stage">
+  <main class="card" id="mainCard">
+
+    <!-- DEDICATED INNER ANIMATED PARTICLE LAYER (38 Floating Emojis Right Behind Content) -->
+    <div class="card-ambient" id="cardAmbient" aria-hidden="true"></div>
+
+    <!-- FIRST-PAGE LOCK KEYPAD OVERLAY (PASSWORD: 2026) -->
+    <div class="lock-overlay" id="lockOverlay" role="dialog" aria-modal="true" aria-label="Passcode Lock for Shruti">
+      <div class="ashu-badge">✦ MADE BY ASHU ✦</div>
+      <div class="lock-icon-wrap" id="lockIcon">🔒</div>
+      <h2 class="lock-title">Only For Shruti 🩷</h2>
+      <p class="lock-sub">फक्त श्रुतीसाठी • Passcode टाक ✨</p>
+
+      <div class="pin-dots" id="pinDots" aria-label="Passcode digits">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div class="lock-msg" id="lockMsg">Enter 4-digit passcode ✨</div>
+
+      <div class="keypad" id="keypad">
+        <button class="key-btn" type="button" data-key="1">1</button>
+        <button class="key-btn" type="button" data-key="2">2</button>
+        <button class="key-btn" type="button" data-key="3">3</button>
+        <button class="key-btn" type="button" data-key="4">4</button>
+        <button class="key-btn" type="button" data-key="5">5</button>
+        <button class="key-btn" type="button" data-key="6">6</button>
+        <button class="key-btn" type="button" data-key="7">7</button>
+        <button class="key-btn" type="button" data-key="8">8</button>
+        <button class="key-btn" type="button" data-key="9">9</button>
+        <button class="key-btn key-action" type="button" data-action="clear">Clear</button>
+        <button class="key-btn" type="button" data-key="0">0</button>
+        <button class="key-btn key-action" type="button" data-action="back">⌫</button>
+      </div>
+    </div>
+
+
+    <!-- FIXED TOP BAR -->
+    <header class="card-header">
+      <div class="header-top">
+        <div class="ashu-badge">✦ MADE BY ASHU ✦</div>
+        <button class="music-btn" id="musicBtn" type="button">♫ Music OFF</button>
+      </div>
+      <div class="header-sub">
+        <div class="visualizer" id="visualizer" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="progress-dots" id="progressDots" aria-label="Chapter Progress">
+          <button class="dot active" type="button" onclick="goToChapter(1)" aria-label="Chapter 1"></button>
+          <button class="dot" type="button" onclick="goToChapter(2)" aria-label="Chapter 2"></button>
+          <button class="dot" type="button" onclick="goToChapter(3)" aria-label="Chapter 3"></button>
+          <button class="dot" type="button" onclick="goToChapter(4)" aria-label="Chapter 4"></button>
+          <button class="dot" type="button" onclick="goToChapter(5)" aria-label="Chapter 5"></button>
+          <button class="dot" type="button" onclick="goToChapter(6)" aria-label="Chapter 6"></button>
+          <button class="dot" type="button" onclick="goToChapter(7)" aria-label="Chapter 7"></button>
+          <button class="dot" type="button" onclick="goToChapter(8)" aria-label="Chapter 8"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SCROLL-SAFE MIDDLE CONTENT AREA -->
+    <div class="card-body" id="cardBody">
+
+      <!-- CHAPTER 1: ENVELOPE -->
+      <section class="chapter active" id="ch1">
+        <span class="kicker">Chapter 1 • Envelope</span>
+        <h1 class="title-en">For Shruti ✨</h1>
+        <p class="hint-en">Tap the rose-gold wax seal to open</p>
+
+        <div class="envelope-stage" id="envelopeStage" onclick="handleEnvelopeTap(event)">
+          <div class="env-back"></div>
+          <div class="env-letter" id="envLetter">
+            हॅलो श्रुती! तुझ्या चेहऱ्यावर एक गोड हसू आणण्यासाठी हे एक छोटंसं सरप्राईझ! ✨
+          </div>
+          <div class="env-pocket" aria-hidden="true">
+            <svg viewBox="0 0 270 185" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="pktLeft" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff8ec4"/>
+                  <stop offset="100%" stop-color="#ff5ca9"/>
+                </linearGradient>
+                <linearGradient id="pktBottom" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff74b7"/>
+                  <stop offset="100%" stop-color="#f23b92"/>
+                </linearGradient>
+              </defs>
+              <polygon points="0,0 135,104 0,185" fill="url(#pktLeft)"/>
+              <polygon points="270,0 135,104 270,185" fill="url(#pktLeft)"/>
+              <polygon points="0,185 135,88 270,185" fill="url(#pktBottom)"/>
+            </svg>
+          </div>
+          <div class="env-flap" aria-hidden="true">
+            <svg viewBox="0 0 270 112" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff99cb"/>
+                  <stop offset="100%" stop-color="#ff4d9e"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,12 Q0,0 16,0 L254,0 Q270,0 270,12 L135,110 Z" fill="url(#flapGrad)"/>
+            </svg>
+          </div>
+          <div class="wax-seal" aria-hidden="true">S</div>
+        </div>
+
+        <button class="btn btn-primary btn-sm" id="envBtn" type="button" onclick="handleEnvButton(event)">Open &amp; Begin ✨</button>
+      </section>
+
+      <!-- CHAPTER 2: ROSE-GOLD SCRATCH CARD -->
+      <section class="chapter" id="ch2">
+        <span class="kicker">Chapter 2 • Rose-Gold Scratch</span>
+        <h2 class="title-en">Magic Scratch ✨</h2>
+        <p class="hint-en">Scratch the metallic foil with your finger ✨</p>
+
+        <div class="scratch-wrap">
+          <div class="scratch-under">
+            तुझं हसू आणि पॉझिटिव्ह वाइब्स कोणताही दिवस छान बनवतात! नेहमी अशीच आनंदी राहा! 🌸
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+
+        <button class="btn btn-soft btn-sm" type="button" onclick="revealScratch(event)">Reveal All ✨</button>
+      </section>
+
+      <!-- CHAPTER 3: NAME IN THE STARS -->
+      <section class="chapter" id="ch3">
+        <span class="kicker">Chapter 3 • Name in the Stars</span>
+        <h2 class="title-en">Constellation ✨</h2>
+        <p class="hint-en">Tap the night sky to light up the stars</p>
+
+        <div class="star-box" onclick="lightUpStars(event)">
+          <canvas id="starCanvas"></canvas>
+        </div>
+
+        <button class="btn btn-primary btn-sm" id="starBtn" type="button" onclick="lightUpStars(event)">Light Up Stars ✨</button>
+
+        <div class="mr-box" id="starQuote">
+          ताऱ्यांवर टॅप कर आणि जादू बघ... ✨
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: GOOD VIBES JAR -->
+      <section class="chapter" id="ch4">
+        <span class="kicker">Chapter 4 • Good Vibes Jar</span>
+        <h2 class="title-en">Magic Jar ✨</h2>
+        <p class="hint-en">Tap the crystal jar (or shake phone) for a wish</p>
+
+        <div class="jar-wrap" onclick="shakeJar(event)">
+          <div class="jar-lid"></div>
+          <div class="jar-body" id="jarBody">
+            <span class="firefly"></span>
+            <span class="firefly"></span>
+            <span class="firefly"></span>
+            <span class="firefly"></span>
+            <span class="firefly"></span>
+            <div class="jar-label">Tap Me ✨</div>
+          </div>
+        </div>
+
+        <span class="vibe-pill" id="vibeCounter">Vibe 1 of 8</span>
+
+        <div class="mr-box" id="jarNote">
+          तू खूप खास आहेस, तुझी स्माईल कधीच कमी होऊ देऊ नकोस! 😊
+        </div>
+      </section>
+
+      <!-- CHAPTER 5: POP THE MOOD -->
+      <section class="chapter" id="ch5">
+        <span class="kicker">Chapter 5 • Stress-Buster Game</span>
+        <h2 class="title-en">Pop the Mood 🫧</h2>
+        <p class="hint-en">Tap all 6 floating pink bubbles to pop them!</p>
+
+        <div class="pop-stats">
+          <span class="pop-badge" id="popCounter">0 / 6 Popped</span>
+          <button class="btn btn-soft btn-sm" id="refillBtn" type="button" onclick="resetBubbles()">Refill Bubbles ↻</button>
+        </div>
+
+        <div class="bubble-grid">
+          <button class="bubble" type="button" onclick="popBubble(this, 0, event)">Overthinking</button>
+          <button class="bubble" type="button" onclick="popBubble(this, 1, event)">Monday Stress</button>
+          <button class="bubble" type="button" onclick="popBubble(this, 2, event)">Tension</button>
+          <button class="bubble" type="button" onclick="popBubble(this, 3, event)">Boredom</button>
+          <button class="bubble" type="button" onclick="popBubble(this, 4, event)">Bad Mood</button>
+          <button class="bubble" type="button" onclick="popBubble(this, 5, event)">Tiredness</button>
+        </div>
+
+        <div class="mr-box" id="popReaction">
+          बबलवर टॅप कर आणि सगळं टेंशन उडवून टाक! 😄
+        </div>
+      </section>
+
+      <!-- CHAPTER 6: 3D FLIP CARDS -->
+      <section class="chapter" id="ch6">
+        <span class="kicker">Chapter 6 • 3D Flip Cards</span>
+        <h2 class="title-en">Good Vibes Cards 🎴</h2>
+        <p class="hint-en">Tap any card to flip smoothly in 3D</p>
+
+        <div class="flip-grid">
+          <div class="flip-card" onclick="toggleFlip(this, event)">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">😊 Smile</div>
+              <div class="flip-face flip-back">छोट्या छोट्या क्षणांमध्ये आनंद शोध आणि नेहमी हसत राहा! 😊✨</div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="toggleFlip(this, event)">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">🦋 Peace</div>
+              <div class="flip-face flip-back">मनाला शांतता देणाऱ्या गोष्टी कर, स्वतःसाठी वेळ काढ आणि रिलॅक्स राहा! 🌷</div>
+            </div>
+          </div>
+          <div class="flip-card" onclick="toggleFlip(this, event)">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">✨ Good Vibes</div>
+              <div class="flip-face flip-back">छान मैत्री, सकारात्मक विचार आणि आनंदी मन — एवढंच आयुष्य सुंदर बनवतं! 🌸</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 7: SKY LANTERNS -->
+      <section class="chapter" id="ch7">
+        <span class="kicker">Chapter 7 • Sky Lanterns</span>
+        <h2 class="title-en">Make a Wish 🏮</h2>
+        <p class="hint-en">Tap the twilight sky or button to release lanterns</p>
+
+        <div class="lantern-box" onclick="releaseLantern(event)">
+          <canvas id="lanternCanvas"></canvas>
+        </div>
+
+        <div class="lantern-row">
+          <button class="btn btn-primary btn-sm" type="button" onclick="releaseLantern(event)">Release a Lantern ✨</button>
+          <span class="vibe-pill" id="lanternCount">Wishes: 0</span>
+        </div>
+
+        <div class="mr-box" id="lanternWish">
+          तुझ्या प्रत्येक स्वप्नाला नवे पंख मिळोत! 🏮✨
+        </div>
+      </section>
+
+      <!-- CHAPTER 8: FINALE -->
+      <section class="chapter" id="ch8">
+        <span class="kicker">Chapter 8 • Finale</span>
+        <h2 class="title-en">Keep Smiling, Shruti! 🎉</h2>
+
+        <div class="letter-card">
+          ही छोटीशी वेबसाईट फक्त तुझ्या चेहऱ्यावर एक छान स्माईल आणण्यासाठी बनवली आहे. कोणतंही दडपण नाही, फक्त चांगल्या शुभेच्छा आणि पॉझिटिव्ह वाइब्स! नेहमी आनंदी राहा, श्रुती! 😊<br>— Ashu
+        </div>
+
+        <div class="finale-actions">
+          <button class="btn btn-primary btn-sm" type="button" onclick="triggerConfetti()">Celebrate ✨</button>
+          <button class="btn btn-soft btn-sm" type="button" onclick="replayAll()">Replay ↻</button>
+          <a class="btn btn-wa btn-sm"
+             href="https://wa.me/?text=Hey!%20Website%20khup%20chan%20ani%20unique%20hoti%20%F0%9F%98%8A%E2%9C%A8"
+             target="_blank" rel="noopener noreferrer">
+            Tell Ashu how it was 💬
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- FIXED BOTTOM NAV BAR -->
+    <footer class="card-footer">
+      <button class="btn btn-soft btn-sm hidden-nav" id="prevBtn" type="button" onclick="prevChapter()">← Back</button>
+      <span class="page-counter" id="pageCounter">1 / 8</span>
+      <button class="btn btn-primary btn-sm" id="nextBtn" type="button" onclick="nextChapter()">Next →</button>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(() => {
+  /* =========================================================
+     1. INNER CARD AMBIENT LAYER (38 FLOATING EMOJIS)
+        Staggered negative delays so they span top-to-bottom on load!
+  ========================================================= */
+  const cardAmbient = document.getElementById('cardAmbient');
+  const INNER_EMOJIS = ['✨', '🩷', '🌸', '💕', '🦋', '💫', '♡'];
+  for (let i = 0; i < 38; i++) {
+    const el = document.createElement('span');
+    el.textContent = INNER_EMOJIS[i % INNER_EMOJIS.length];
+    const size = 14 + Math.random() * 16; // 14px - 30px
+    const dur = 7 + Math.random() * 9;    // 7s - 16s
+    const delay = -Math.random() * dur;   // Negative delay = already spread across card height
+    const sway = (Math.random() < 0.5 ? -1 : 1) * (10 + Math.random() * 20);
+    el.style.left = `${(Math.random() * 94).toFixed(1)}%`;
+    el.style.fontSize = `${size.toFixed(1)}px`;
+    el.style.animationDuration = `${dur.toFixed(2)}s`;
+    el.style.animationDelay = `${delay.toFixed(2)}s`;
+    el.style.setProperty('--sway', `${sway.toFixed(1)}px`);
+    el.style.setProperty('--max-op', (0.48 + Math.random() * 0.34).toFixed(2));
+    cardAmbient.appendChild(el);
+  }
+
+  /* =========================================================
+     2. BACKGROUND MUSIC & 12-BAR BEAT-SYNC VISUALIZER
+  ========================================================= */
+  const AUDIO_URL = 'https://mp3tourl.com/audio/1793540132657-5ac5766b-03ea-475a-b878-2c0ad22a80d5.mp3';
+  const bgMusic = new Audio(AUDIO_URL);
+  bgMusic.loop = true;
+  bgMusic.volume = 0.45;
+  bgMusic.preload = 'auto';
+
+  const musicBtn = document.getElementById('musicBtn');
+  const vizBars = Array.from(document.querySelectorAll('#visualizer i'));
+  let isPlaying = false;
+  let userPaused = false;
+
+  async function startMusic() {
+    try {
+      await bgMusic.play();
+      isPlaying = true;
+      userPaused = false;
+      musicBtn.textContent = '♫ Music ON';
+      musicBtn.classList.add('playing');
+    } catch (_) {
+      // Graceful fallback if browser blocks autoplay
+    }
+  }
+
+  function pauseMusic() {
+    bgMusic.pause();
+    isPlaying = false;
+    userPaused = true;
+    musicBtn.textContent = '♫ Music OFF';
+    musicBtn.classList.remove('playing');
+    vizBars.forEach(b => b.style.height = '4px');
+  }
+
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isPlaying) pauseMusic();
+    else startMusic();
+  });
+
+  window.addEventListener('pointerdown', () => {
+    if (!isPlaying && !userPaused) startMusic();
+  }, { once: true, passive: true });
+
+  /* =========================================================
+     3. OUTER FULLSCREEN 60FPS CANVAS (135+ PARTICLES)
+  ========================================================= */
+  const bgCanvas = document.getElementById('bgCanvas');
+  const bgCtx = bgCanvas.getContext('2d');
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  let W = window.innerWidth;
+  let H = window.innerHeight;
+  const BG_EMOJIS = ['✨', '🩷', '🌸', '💕', '🦋', '💫', '🎀'];
+  const bgItems = [];
+
+  function initBgParticles() {
+    bgItems.length = 0;
+    // 95 luminous emojis spread evenly across 0..H on frame 1
+    for (let i = 0; i < 95; i++) {
+      bgItems.push({
+        type: 'emoji',
+        char: BG_EMOJIS[i % BG_EMOJIS.length],
+        x: Math.random() * W,
+        y: Math.random() * H,
+        size: 14 + Math.random() * 16,
+        vy: -(0.35 + Math.random() * 0.72),
+        sway: 0.3 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.65 + Math.random() * 0.35
+      });
+    }
+    // 22 twinkling 4-point stars
+    for (let i = 0; i < 22; i++) {
+      bgItems.push({
+        type: 'star4',
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 4 + Math.random() * 6,
+        vy: -(0.2 + Math.random() * 0.4),
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+    // 24 glowing pink/magenta/gold bokeh orbs
+    for (let i = 0; i < 24; i++) {
+      const colors = [
+        'rgba(255, 255, 255, 0.38)',
+        'rgba(255, 60, 155, 0.28)',
+        'rgba(255, 215, 130, 0.30)'
+      ];
+      bgItems.push({
+        type: 'bokeh',
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 22 + Math.random() * 44,
+        vy: -(0.16 + Math.random() * 0.32),
+        vx: (Math.random() - 0.5) * 0.28,
+        color: colors[i % colors.length]
+      });
+    }
+  }
+
+  function resizeAll() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    bgCanvas.width = W * DPR;
+    bgCanvas.height = H * DPR;
+    bgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    fxCanvas.width = W * DPR;
+    fxCanvas.height = H * DPR;
+    fxCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resizeAll();
+  initBgParticles();
+  window.addEventListener('resize', () => {
+    resizeAll();
+    initBgParticles();
+  });
+
+  // Global sparkle trail, tap burst & confetti
+  const fxItems = [];
+  function spawnBurst(x, y, count = 14) {
+    const chars = ['✨', '🩷', '🌸', '💫'];
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const spd = 1.6 + Math.random() * 4.0;
+      fxItems.push({
+        kind: 'spark',
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.0,
+        life: 1,
+        decay: 0.02 + Math.random() * 0.014,
+        size: 11 + Math.random() * 8,
+        char: Math.random() < 0.6 ? chars[i % chars.length] : null,
+        color: ['#ff1f89', '#ffe066', '#ffffff', '#ff85c0'][i % 4]
+      });
+    }
+  }
+
+  window.triggerConfetti = function() {
+    const colors = ['#ff1f89', '#ff7eb9', '#ffe066', '#ffffff', '#e5a5f0'];
+    for (let i = 0; i < 95; i++) {
+      fxItems.push({
+        kind: 'confetti',
+        x: Math.random() * W,
+        y: -20 - Math.random() * 140,
+        vx: (Math.random() - 0.5) * 3.2,
+        vy: 2.2 + Math.random() * 3.8,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2,
+        w: 7 + Math.random() * 6,
+        h: 10 + Math.random() * 7,
+        color: colors[i % colors.length],
+        life: 1,
+        decay: 0.0055
+      });
+    }
+  };
+
+  let lastTrail = 0;
+  window.addEventListener('pointermove', (e) => {
+    const now = performance.now();
+    if (now - lastTrail < 28) return;
+    lastTrail = now;
+    fxItems.push({
+      kind: 'spark',
+      x: e.clientX,
+      y: e.clientY,
+      vx: (Math.random() - 0.5) * 1.0,
+      vy: -0.6 - Math.random() * 0.7,
+      life: 1,
+      decay: 0.036,
+      size: 10 + Math.random() * 5,
+      char: Math.random() < 0.45 ? '✨' : null,
+      color: Math.random() < 0.5 ? '#ffe39f' : '#ff2a8d'
+    });
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', (e) => {
+    spawnBurst(e.clientX, e.clientY, 8);
+  }, { passive: true });
+
+  /* =========================================================
+     4. SUBTLE 3D TILT PARALLAX (POINTER + GYROSCOPE)
+  ========================================================= */
+  const mainCard = document.getElementById('mainCard');
+  window.addEventListener('pointermove', (e) => {
+    const rx = Math.max(-5, Math.min(5, ((e.clientY / H) - 0.5) * -10));
+    const ry = Math.max(-5, Math.min(5, ((e.clientX / W) - 0.5) * 10));
+    mainCard.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  }, { passive: true });
+
+  window.addEventListener('deviceorientation', (e) => {
+    if (e.gamma == null || e.beta == null) return;
+    const ry = Math.max(-5, Math.min(5, e.gamma * 0.16));
+    const rx = Math.max(-5, Math.min(5, (e.beta - 45) * -0.12));
+    mainCard.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  }, { passive: true });
+
+  /* =========================================================
+     5. 8-CHAPTER NAVIGATION
+  ========================================================= */
+  let currentChapter = 1;
+  const totalChapters = 8;
+  const dots = document.querySelectorAll('.dot');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pageCounter = document.getElementById('pageCounter');
+  const cardBody = document.getElementById('cardBody');
+
+  window.goToChapter = function(n) {
+    if (n < 1 || n > totalChapters) return;
+    currentChapter = n;
+    document.querySelectorAll('.chapter').forEach((el, i) => {
+      el.classList.toggle('active', i + 1 === n);
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i + 1 === n));
+    pageCounter.textContent = `${n} / ${totalChapters}`;
+    prevBtn.classList.toggle('hidden-nav', n === 1);
+    nextBtn.classList.toggle('hidden-nav', n === totalChapters);
+    cardBody.scrollTop = 0;
+
+    if (n === 2) initScratch();
+    if (n === 3) initStars();
+    if (n === 7) initLanterns();
+    if (n === 8) triggerConfetti();
+  };
+
+  window.nextChapter = () => goToChapter(currentChapter + 1);
+  window.prevChapter = () => goToChapter(currentChapter - 1);
+
+  /* =========================================================
+     6. CHAPTER 1: WAX-SEALED ENVELOPE
+  ========================================================= */
+  const envelopeStage = document.getElementById('envelopeStage');
+  const envBtn = document.getElementById('envBtn');
+  let envOpened = false;
+
+  function openEnvelopeNow(ev) {
+    if (envOpened) return;
+    envOpened = true;
+    envelopeStage.classList.add('opened');
+    envBtn.textContent = 'Continue ✨';
+    if (ev && ev.clientX) {
+      spawnBurst(ev.clientX, ev.clientY, 24);
+    } else {
+      const r = envelopeStage.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 24);
+    }
+  }
+
+  window.handleEnvelopeTap = function(ev) {
+    if (!envOpened) openEnvelopeNow(ev);
+  };
+
+  window.handleEnvButton = function(ev) {
+    if (!envOpened) openEnvelopeNow(ev);
+    else goToChapter(2);
+  };
+
+  /* =========================================================
+     7. CHAPTER 2: ROSE-GOLD SCRATCH CARD
+  ========================================================= */
+  const scratchCanvas = document.getElementById('scratchCanvas');
+  const scCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+  let scratchInited = false, isScratching = false, scratchMoves = 0, scratchDone = false;
+
+  function initScratch() {
+    if (scratchInited) return;
+    scratchInited = true;
+    scratchMoves = 0;
+    scratchDone = false;
+    const rect = scratchCanvas.parentElement.getBoundingClientRect();
+    const sw = Math.max(260, Math.round(rect.width));
+    const sh = Math.max(176, Math.round(rect.height));
+    scratchCanvas.width = sw;
+    scratchCanvas.height = sh;
+
+    scCtx.globalCompositeOperation = 'source-over';
+    const grad = scCtx.createLinearGradient(0, 0, sw, sh);
+    grad.addColorStop(0, '#f7c4d6');
+    grad.addColorStop(0.35, '#e890b2');
+    grad.addColorStop(0.65, '#ffd9e8');
+    grad.addColorStop(1, '#d9769e');
+    scCtx.fillStyle = grad;
+    scCtx.fillRect(0, 0, sw, sh);
+
+    scCtx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+    for (let i = 0; i < 45; i++) {
+      scCtx.beginPath();
+      scCtx.arc(Math.random() * sw, Math.random() * sh, 1.5 + Math.random() * 2, 0, Math.PI * 2);
+      scCtx.fill();
+    }
+    scCtx.fillStyle = '#5e0030';
+    scCtx.font = '700 14px Poppins, sans-serif';
+    scCtx.textAlign = 'center';
+    scCtx.fillText('Scratch here with your finger ✨', sw / 2, sh / 2 + 5);
+  }
+
+  function checkScratchPercent() {
+    if (scratchDone) return;
+    const data = scCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+    let cleared = 0;
+    const total = data.length / 16;
+    for (let i = 3; i < data.length; i += 16) {
+      if (data[i] < 128) cleared++;
+    }
+    if (cleared / total >= 0.45) {
+      scratchDone = true;
+      scratchCanvas.classList.add('cleared');
+      const r = scratchCanvas.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 24);
+    }
+  }
+
+  function scratchAt(clientX, clientY) {
+    const r = scratchCanvas.getBoundingClientRect();
+    const x = (clientX - r.left) * (scratchCanvas.width / r.width);
+    const y = (clientY - r.top) * (scratchCanvas.height / r.height);
+    scCtx.globalCompositeOperation = 'destination-out';
+    scCtx.beginPath();
+    scCtx.arc(x, y, 24, 0, Math.PI * 2);
+    scCtx.fill();
+    scratchMoves++;
+    if (scratchMoves % 10 === 0) checkScratchPercent();
+  }
+
+  scratchCanvas.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    isScratching = true;
+    scratchAt(e.clientX, e.clientY);
+  });
+  scratchCanvas.addEventListener('pointermove', (e) => {
+    if (!isScratching) return;
+    e.preventDefault();
+    scratchAt(e.clientX, e.clientY);
+  });
+  window.addEventListener('pointerup', () => { isScratching = false; });
+
+  window.revealScratch = function(ev) {
+    scratchDone = true;
+    scratchCanvas.classList.add('cleared');
+    if (ev && ev.clientX) spawnBurst(ev.clientX, ev.clientY, 22);
+  };
+
+  /* =========================================================
+     8. CHAPTER 3: NAME IN THE STARS (SHRUTI CONSTELLATION)
+  ========================================================= */
+  const starCanvas = document.getElementById('starCanvas');
+  const stCtx = starCanvas.getContext('2d');
+  const starQuote = document.getElementById('starQuote');
+  const starBtn = document.getElementById('starBtn');
+
+  let starInited = false, starW = 340, starH = 188;
+  let starsLit = false, starProg = 0;
+  let bgStars = [], shootingStar = null;
+
+  const SHRUTI_STROKES = [
+    [[0.13,0.34],[0.07,0.34],[0.07,0.50],[0.13,0.50],[0.13,0.66],[0.07,0.66]],
+    [[0.19,0.34],[0.19,0.66]], [[0.27,0.34],[0.27,0.66]], [[0.19,0.50],[0.27,0.50]],
+    [[0.33,0.66],[0.33,0.34],[0.41,0.34],[0.41,0.49],[0.33,0.49],[0.41,0.66]],
+    [[0.47,0.34],[0.47,0.66],[0.55,0.66],[0.55,0.34]],
+    [[0.61,0.34],[0.71,0.34]], [[0.66,0.34],[0.66,0.66]],
+    [[0.77,0.34],[0.87,0.34]], [[0.82,0.34],[0.82,0.66]], [[0.77,0.66],[0.87,0.66]]
+  ];
+
+  function initStars() {
+    const r = starCanvas.parentElement.getBoundingClientRect();
+    starW = Math.max(260, r.width);
+    starH = Math.max(188, r.height);
+    starCanvas.width = starW * DPR;
+    starCanvas.height = starH * DPR;
+    stCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (!starInited) {
+      starInited = true;
+      bgStars = Array.from({ length: 56 }, () => ({
+        x: Math.random() * starW,
+        y: Math.random() * starH,
+        r: 0.7 + Math.random() * 1.5,
+        p: Math.random() * Math.PI * 2
+      }));
+    }
+  }
+
+  window.lightUpStars = function(ev) {
+    starsLit = true;
+    starBtn.textContent = 'S H R U T I ✨';
+    starQuote.textContent = 'आकाशातील ताऱ्यांसारखी नेहमी चमकत राहा, श्रुती! ✨';
+    if (ev && ev.clientX) spawnBurst(ev.clientX, ev.clientY, 20);
+  };
+
+  function drawStars(t) {
+    if (!starInited) return;
+    stCtx.clearRect(0, 0, starW, starH);
+
+    for (const s of bgStars) {
+      const a = 0.35 + 0.65 * Math.sin(t * 0.004 + s.p);
+      stCtx.fillStyle = `rgba(255, 232, 245, ${a})`;
+      stCtx.beginPath();
+      stCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      stCtx.fill();
+    }
+
+    if (!shootingStar && Math.random() < 0.012) {
+      shootingStar = { x: Math.random() * starW * 0.6, y: 15 + Math.random() * 50, vx: 4.5, vy: 1.8, life: 1 };
+    }
+    if (shootingStar) {
+      stCtx.strokeStyle = `rgba(255, 230, 170, ${shootingStar.life})`;
+      stCtx.lineWidth = 2;
+      stCtx.beginPath();
+      stCtx.moveTo(shootingStar.x, shootingStar.y);
+      stCtx.lineTo(shootingStar.x - 28, shootingStar.y - 11);
+      stCtx.stroke();
+      shootingStar.x += shootingStar.vx;
+      shootingStar.y += shootingStar.vy;
+      shootingStar.life -= 0.03;
+      if (shootingStar.life <= 0) shootingStar = null;
+    }
+
+    if (starsLit && starProg < 1) starProg = Math.min(1, starProg + 0.022);
+    const total = SHRUTI_STROKES.length;
+    const activeCount = starProg * total;
+
+    for (let i = 0; i < total; i++) {
+      const stroke = SHRUTI_STROKES[i];
+      if (starsLit && i < activeCount) {
+        stCtx.strokeStyle = 'rgba(255, 215, 145, 0.94)';
+        stCtx.shadowColor = '#ff5ca9';
+        stCtx.shadowBlur = 10;
+        stCtx.lineWidth = 2.2;
+        stCtx.beginPath();
+        stroke.forEach(([nx, ny], idx) => {
+          const x = nx * starW, y = ny * starH;
+          if (idx === 0) stCtx.moveTo(x, y);
+          else stCtx.lineTo(x, y);
+        });
+        stCtx.stroke();
+        stCtx.shadowBlur = 0;
+      }
+      stroke.forEach(([nx, ny]) => {
+        const lit = starsLit && i < activeCount;
+        stCtx.fillStyle = lit ? '#ffe6a3' : 'rgba(255, 185, 220, 0.55)';
+        stCtx.beginPath();
+        stCtx.arc(nx * starW, ny * starH, lit ? 3.2 : 2, 0, Math.PI * 2);
+        stCtx.fill();
+      });
+    }
+  }
+
+  /* =========================================================
+     9. CHAPTER 4: GOOD VIBES JAR (STRICTLY FOR SHRUTI ONLY)
+  ========================================================= */
+  const JAR_NOTES = [
+    'तू खूप खास आहेस, तुझी स्माईल कधीच कमी होऊ देऊ नकोस! 😊',
+    'तुझी सगळी स्वप्नं नक्की पूर्ण होणार, फक्त स्वतःवर विश्वास ठेव! 🌟',
+    'आजचा दिवस फक्त तुझ्या आनंदासाठी आणि छान क्षणांसाठी असो! 🌸',
+    'आयुष्यात कितीही टेंशन आलं तरी तुझं हसणं कधी सोडू नकोस! ✨',
+    'तू जशी आहेस तशीच बेस्ट आहेस, कोणासाठीही बदलण्याची गरज नाही! 🦋',
+    'चांगले दिवस आणि मोठं यश तुझी वाट पाहत आहेत, ऑल द बेस्ट! 💫',
+    'कधीतरी कारण नसतानाही स्वतःसाठी मनापासून हसून बघ! 🩷',
+    'तुझ्या आयुष्यात नेहमी शांतता, सुख आणि पॉझिटिव्ह वाइब्स राहोत! 🌷'
+  ];
+  let jarIdx = 0;
+  const jarBody = document.getElementById('jarBody');
+  const jarNote = document.getElementById('jarNote');
+  const vibeCounter = document.getElementById('vibeCounter');
+
+  window.shakeJar = function(ev) {
+    jarIdx = (jarIdx + 1) % JAR_NOTES.length;
+    jarNote.textContent = JAR_NOTES[jarIdx];
+    vibeCounter.textContent = `Vibe ${jarIdx + 1} of ${JAR_NOTES.length}`;
+    jarBody.classList.remove('shake');
+    void jarBody.offsetWidth;
+    jarBody.classList.add('shake');
+    if (ev && ev.clientX) spawnBurst(ev.clientX, ev.clientY, 20);
+    else {
+      const r = jarBody.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 20);
+    }
+  };
+
+  let lastShake = 0;
+  window.addEventListener('devicemotion', (e) => {
+    if (currentChapter !== 4 || !e.accelerationIncludingGravity) return;
+    const a = e.accelerationIncludingGravity;
+    const mag = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
+    if (mag > 28 && performance.now() - lastShake > 1000) {
+      lastShake = performance.now();
+      shakeJar();
+    }
+  });
+
+  /* =========================================================
+     10. CHAPTER 5: POP THE MOOD MINI GAME
+  ========================================================= */
+  const POP_REACTIONS = [
+    'ओव्हरथिंकिंग गेलं उडून! 😄',
+    'मंडे स्ट्रेस गायब! आता फक्त स्माईल! ✨',
+    'टेंशन गेलं उडून! 😄',
+    'बोअरडम खल्लास! मूड एकदम फ्रेश! 🌸',
+    'बॅड मूड बाय-बाय! आता फक्त गुड वाइब्स! 🦋',
+    'थकवा गायब! एकदम फ्रेश फील! 🌷'
+  ];
+  let popped = 0;
+  const popCounter = document.getElementById('popCounter');
+  const popReaction = document.getElementById('popReaction');
+
+  window.popBubble = function(btn, idx, ev) {
+    if (btn.classList.contains('popped')) return;
+    btn.classList.add('popped');
+    popped++;
+    popCounter.textContent = `${popped} / 6 Popped`;
+    if (ev && ev.clientX) spawnBurst(ev.clientX, ev.clientY, 18);
+    if (popped === 6) {
+      popReaction.textContent = 'सगळं टेंशन गेलं उडून! आता फक्त छान स्माईल! 😄🎉';
+      triggerConfetti();
+    } else {
+      popReaction.textContent = POP_REACTIONS[idx % POP_REACTIONS.length];
+    }
+  };
+
+  window.resetBubbles = function() {
+    popped = 0;
+    popCounter.textContent = '0 / 6 Popped';
+    popReaction.textContent = 'बबलवर टॅप कर आणि सगळं टेंशन उडवून टाक! 😄';
+    document.querySelectorAll('.bubble').forEach(b => b.classList.remove('popped'));
+  };
+
+  /* =========================================================
+     11. CHAPTER 6: 3D FLIP CARDS
+  ========================================================= */
+  window.toggleFlip = function(cardEl, ev) {
+    cardEl.classList.toggle('flipped');
+    if (ev && ev.clientX) spawnBurst(ev.clientX, ev.clientY, 12);
+  };
+
+  /* =========================================================
+     12. CHAPTER 7: SKY LANTERNS
+  ========================================================= */
+  const lanternCanvas = document.getElementById('lanternCanvas');
+  const lnCtx = lanternCanvas.getContext('2d');
+  const lanternCountEl = document.getElementById('lanternCount');
+  let lnInited = false, lnW = 340, lnH = 184, releasedCount = 0;
+  let lanterns = [];
+
+  function initLanterns() {
+    const r = lanternCanvas.parentElement.getBoundingClientRect();
+    lnW = Math.max(260, r.width);
+    lnH = Math.max(184, r.height);
+    lanternCanvas.width = lnW * DPR;
+    lanternCanvas.height = lnH * DPR;
+    lnCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (!lnInited) {
+      lnInited = true;
+      for (let i = 0; i < 4; i++) {
+        lanterns.push({
+          x: lnW * (0.2 + i * 0.2),
+          y: lnH * (0.35 + Math.random() * 0.5),
+          vy: 0.42 + Math.random() * 0.4,
+          sway: Math.random() * Math.PI * 2
+        });
+      }
+    }
+  }
+
+  window.releaseLantern = function(ev) {
+    const r = lanternCanvas.getBoundingClientRect();
+    let x = lnW * (0.25 + Math.random() * 0.5);
+    let y = lnH - 22;
+    if (ev && ev.target === lanternCanvas && ev.clientX) {
+      x = ev.clientX - r.left;
+      y = ev.clientY - r.top;
+    }
+    lanterns.push({ x, y, vy: 0.5 + Math.random() * 0.4, sway: Math.random() * Math.PI * 2 });
+    if (lanterns.length > 16) lanterns.shift();
+    releasedCount++;
+    lanternCountEl.textContent = `Wishes: ${releasedCount}`;
+    if (ev && ev.clientX) spawnBurst(ev.clientX, ev.clientY, 12);
+  };
+
+  function drawLanterns(t) {
+    if (!lnInited) return;
+    lnCtx.clearRect(0, 0, lnW, lnH);
+    for (const l of lanterns) {
+      l.y -= l.vy;
+      l.x += Math.sin(t * 0.002 + l.sway) * 0.35;
+      if (l.y < -35) { l.y = lnH + 28; l.x = 28 + Math.random() * (lnW - 56); }
+
+      const g = lnCtx.createRadialGradient(l.x, l.y, 2, l.x, l.y, 28);
+      g.addColorStop(0, 'rgba(255, 224, 150, 0.95)');
+      g.addColorStop(0.5, 'rgba(255, 110, 178, 0.55)');
+      g.addColorStop(1, 'rgba(255, 110, 178, 0)');
+      lnCtx.fillStyle = g;
+      lnCtx.beginPath();
+      lnCtx.arc(l.x, l.y, 28, 0, Math.PI * 2);
+      lnCtx.fill();
+
+      lnCtx.fillStyle = '#ff94c2';
+      lnCtx.beginPath();
+      lnCtx.roundRect(l.x - 10, l.y - 14, 20, 24, 6);
+      lnCtx.fill();
+      lnCtx.fillStyle = '#fff3b0';
+      lnCtx.beginPath();
+      lnCtx.arc(l.x, l.y + 4, 4, 0, Math.PI * 2);
+      lnCtx.fill();
+    }
+  }
+
+  /* =========================================================
+     13. REPLAY ALL
+  ========================================================= */
+  window.replayAll = function() {
+    envOpened = false;
+    envelopeStage.classList.remove('opened');
+    envBtn.textContent = 'Open & Begin ✨';
+    scratchCanvas.classList.remove('cleared');
+    scratchInited = false;
+    scratchDone = false;
+    document.querySelectorAll('.flip-card').forEach(c => c.classList.remove('flipped'));
+    starsLit = false;
+    starProg = 0;
+    starBtn.textContent = 'Light Up Stars ✨';
+    starQuote.textContent = 'ताऱ्यांवर टॅप कर आणि जादू बघ... ✨';
+    jarIdx = 0;
+    jarNote.textContent = JAR_NOTES[0];
+    vibeCounter.textContent = `Vibe 1 of ${JAR_NOTES.length}`;
+    releasedCount = 0;
+    lanternCountEl.textContent = 'Wishes: 0';
+    resetBubbles();
+    goToChapter(1);
+  };
+
+  /* =========================================================
+     14. UNIFIED 60FPS ANIMATION LOOP
+  ========================================================= */
+  function drawFourPointStar(ctx, x, y, r, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#fff7d6';
+    ctx.shadowColor = '#ff2a8d';
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.moveTo(x, y - r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.quadraticCurveTo(x, y, x, y + r);
+    ctx.quadraticCurveTo(x, y, x - r, y);
+    ctx.quadraticCurveTo(x, y, x, y - r);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function animate(t) {
+    bgCtx.clearRect(0, 0, W, H);
+    for (let i = 0; i < bgItems.length; i++) {
+      const p = bgItems[i];
+      p.y += p.vy;
+      if (p.type === 'bokeh') {
+        p.x += p.vx;
+        if (p.y < -60) { p.y = H + 60; p.x = Math.random() * W; }
+        const g = bgCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        g.addColorStop(0, p.color);
+        g.addColorStop(1, 'rgba(255, 192, 224, 0)');
+        bgCtx.fillStyle = g;
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        bgCtx.fill();
+      } else if (p.type === 'star4') {
+        if (p.y < -20) { p.y = H + 20; p.x = Math.random() * W; }
+        const a = 0.45 + 0.55 * Math.sin(t * 0.005 + p.phase);
+        drawFourPointStar(bgCtx, p.x, p.y, p.r, a);
+      } else {
+        p.x += Math.sin(t * 0.0018 + p.phase) * p.sway;
+        if (p.y < -36) { p.y = H + 36; p.x = Math.random() * W; }
+        bgCtx.save();
+        bgCtx.globalAlpha = p.alpha;
+        bgCtx.font = `${p.size}px sans-serif`;
+        bgCtx.textAlign = 'center';
+        bgCtx.textBaseline = 'middle';
+        bgCtx.fillText(p.char, p.x, p.y);
+        bgCtx.restore();
+      }
+    }
+
+    fxCtx.clearRect(0, 0, W, H);
+    for (let i = fxItems.length - 1; i >= 0; i--) {
+      const f = fxItems[i];
+      f.x += f.vx;
+      f.y += f.vy;
+      f.life -= f.decay;
+      if (f.life <= 0 || f.y > H + 40) { fxItems.splice(i, 1); continue; }
+      fxCtx.save();
+      fxCtx.globalAlpha = f.life;
+      if (f.kind === 'confetti') {
+        f.rot += f.vrot;
+        fxCtx.translate(f.x, f.y);
+        fxCtx.rotate(f.rot);
+        fxCtx.fillStyle = f.color;
+        fxCtx.fillRect(-f.w / 2, -f.h / 2, f.w, f.h);
+      } else {
+        f.vy += 0.05;
+        if (f.char) {
+          fxCtx.font = `${f.size * f.life}px sans-serif`;
+          fxCtx.textAlign = 'center';
+          fxCtx.textBaseline = 'middle';
+          fxCtx.fillText(f.char, f.x, f.y);
+        } else {
+          fxCtx.fillStyle = f.color;
+          fxCtx.beginPath();
+          fxCtx.arc(f.x, f.y, (f.size * 0.3) * f.life, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+      }
+      fxCtx.restore();
+    }
+
+    if (isPlaying) {
+      for (let i = 0; i < vizBars.length; i++) {
+        const h = 4 + Math.abs(Math.sin(t * 0.008 + i * 0.65)) * 11;
+        vizBars[i].style.height = `${h.toFixed(1)}px`;
+      }
+    }
+
+    if (currentChapter === 3) drawStars(t);
+    if (currentChapter === 7) drawLanterns(t);
+
+    requestAnimationFrame(animate);
+  }
+
+
+  /* =========================================================
+     0. FIRST-PAGE PASSCODE LOCK KEYPAD (PASSWORD: 2026)
+  ========================================================= */
+  const PASSCODE = '2026';
+  const lockOverlay = document.getElementById('lockOverlay');
+  const lockIcon = document.getElementById('lockIcon');
+  const lockMsg = document.getElementById('lockMsg');
+  const pinDotsWrap = document.getElementById('pinDots');
+  const pinDotEls = Array.from(document.querySelectorAll('#pinDots .pin-dot'));
+  const keypadEl = document.getElementById('keypad');
+  let enteredPin = '';
+  let lockBusy = false;
+  let isUnlocked = false;
+
+  function renderPinDots(state = '') {
+    pinDotEls.forEach((dot, idx) => {
+      dot.classList.remove('filled', 'error', 'success');
+      if (state === 'error') {
+        dot.classList.add('error');
+      } else if (state === 'success') {
+        dot.classList.add('success');
+      } else if (idx < enteredPin.length) {
+        dot.classList.add('filled');
+      }
+    });
+  }
+
+  function handlePinInput(digit, ev) {
+    if (lockBusy || isUnlocked || enteredPin.length >= 4) return;
+    enteredPin += digit;
+    lockMsg.className = 'lock-msg';
+    lockMsg.textContent = 'Enter 4-digit passcode ✨';
+    renderPinDots();
+    if (ev && ev.clientX) spawnBurst(ev.clientX, ev.clientY, 6);
+
+    if (enteredPin.length === 4) {
+      lockBusy = true;
+      if (enteredPin === PASSCODE) {
+        isUnlocked = true;
+        renderPinDots('success');
+        lockIcon.textContent = '🔓';
+        lockMsg.className = 'lock-msg ok';
+        lockMsg.textContent = 'Welcome Shruti! ✨🩷';
+        triggerConfetti();
+        if (!isPlaying && !userPaused) startMusic();
+        setTimeout(() => {
+          lockOverlay.classList.add('unlocked');
+        }, 520);
+      } else {
+        renderPinDots('error');
+        lockMsg.className = 'lock-msg err';
+        lockMsg.textContent = 'चुकीचा पासवर्ड! पुन्हा प्रयत्न कर 🩷';
+        pinDotsWrap.classList.remove('shake');
+        void pinDotsWrap.offsetWidth;
+        pinDotsWrap.classList.add('shake');
+        setTimeout(() => {
+          enteredPin = '';
+          renderPinDots();
+          lockBusy = false;
+        }, 680);
+      }
+    }
+  }
+
+  keypadEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.key-btn');
+    if (!btn || lockBusy || isUnlocked) return;
+    const key = btn.dataset.key;
+    const action = btn.dataset.action;
+    if (key !== undefined) {
+      handlePinInput(key, e);
+    } else if (action === 'back') {
+      enteredPin = enteredPin.slice(0, -1);
+      renderPinDots();
+    } else if (action === 'clear') {
+      enteredPin = '';
+      lockMsg.className = 'lock-msg';
+      lockMsg.textContent = 'Enter 4-digit passcode ✨';
+      renderPinDots();
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (isUnlocked || lockBusy) return;
+    if (/^[0-9]$/.test(e.key)) {
+      handlePinInput(e.key);
+    } else if (e.key === 'Backspace') {
+      enteredPin = enteredPin.slice(0, -1);
+      renderPinDots();
+    } else if (e.key === 'Escape') {
+      enteredPin = '';
+      renderPinDots();
+    }
+  });
+
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
